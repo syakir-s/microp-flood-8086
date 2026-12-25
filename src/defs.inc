@@ -1,0 +1,54 @@
+TH_PRECLOSE     EQU 100     ; TODO measure (ADC counts)
+TH_GATE_SAFE    EQU 180
+TH_PRECLOSE_D   EQU 100     ; TODE measure
+T_TRAVEL        EQU 5       ; TODO measure (seconds upstream -> gate)
+SCALE           EQU 1
+MAX             EQU 0FFH    ; ETA "not coming"
+TH_LEVEL_MAX    EQU 0FFH    ; PEAK cap
+ST_NORMAL       EQU 0
+ST_WATCH        EQU 1
+ST_PRECLOSE     EQU 2
+ST_GATE_CLOSED  EQU 3
+ST_OVERFLOW     EQU 4
+ST_GATE_PROTECT EQU 5
+ST_RECOVERY     EQU 6
+ST_FAULT_LOCAL  EQU 7
+ST_FAIL_SAFE    EQU 8
+ST_OVRIDE       EQU 9
+GATE_OPEN       EQU 0
+GATE_CLOSED     EQU 1
+GATE_PARTIAL    EQU 2
+H_BAND          EQU 10 
+RECOVERY_COUNT  EQU 5
+FLOODGATE       EQU 0 
+DIVGATE         EQU 1 
+TH_WATCH        EQU 70
+T_CLOSE         EQU 10
+T_MARGIN        EQU 5
+
+; ===== Role 3: ADC (Sakinah) =====
+PORT_ADC_A     EQU 0FFE0H
+PORT_ADC_C     EQU 0FFE5H   ; INTR on 8255 #2 Port C
+PORT_ADC_CW    EQU 0FFE6H
+
+CS1_LOW        EQU 00H      ; PC0
+CS1_HIGH       EQU 01H
+CS2_LOW        EQU 02H      ; PC1
+CS2_HIGH       EQU 03H
+WR_LOW         EQU 04H      ; PC2
+WR_HIGH        EQU 05H
+
+INTR1_MASK     EQU 20H      ; PC5
+INTR2_MASK     EQU 40H      ; PC6
+
+ADC_TIMEOUT    EQU 250      ; TODO test on trainer
+MAX_JUMP       EQU 30       ; TODO measure
+
+; ===== Role 3: 8251 =====
+PORT_UART_DATA EQU 0FFF0H
+PORT_UART_CMD  EQU 0FFF2H
+TX_TIMEOUT     EQU 1000
+
+
+
+

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Group 7 I/O port map v1</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px;background:#fff;color:#222;width:1250px}
+h1{font-size:22px;margin:0 0 4px}
+h2{font-size:15px;margin:18px 0 6px}
+.sub{color:#666;font-size:13px;margin-bottom:10px}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th{background:#333;color:#fff;padding:6px;text-align:center}
+td{border:1px solid #ccc;padding:5px;text-align:center;vertical-align:middle}
+td.l{text-align:left}
+td.addr{font-family:Consolas,monospace;font-weight:700}
+.sy{background:#d5e8d4}.iq{background:#e1d5e7}.fa{background:#ffe6cc}.na{background:#ffcce6}.mi{background:#dae8fc}.sp{background:#f3f3f3;color:#aaa}
+.m{display:block;font-family:Consolas,monospace;font-size:10px;color:#555}
+.b{display:inline-block;border-radius:4px;padding:1px 7px;margin:0 3px;font-size:12px;border:1px solid #999}
+.rules{margin-top:12px;border:2px solid #555;padding:8px 14px;font-size:12.5px;border-radius:6px;background:#fafafa}
+.rules li{margin:2px 0}
+</style></head><body>
+<h1>Group 7 – I/O port map v1 (FINAL, set 25 Dec 2026)</h1>
+<div class="sub">Use this for all wiring and code. Same as the Spec tab and "Port map - Group 7 v1 (sheet)". Cell = signal, mask underneath. Colour = who uses it:
+<span class="b sy">Syakir</span><span class="b iq">Megat</span><span class="b fa">Faris</span><span class="b na">Nah</span><span class="b mi">Miy</span><span class="b sp">spare</span></div>
+
+<h2>8255 #1 (sensing + LCD), even bank · control FFE6H · mode word 90H · start Port C = 07H</h2>
+<table>
+<tr><th style="width:150px">Port</th><th>bit 7</th><th>bit 6</th><th>bit 5</th><th>bit 4</th><th>bit 3</th><th>bit 2</th><th>bit 1</th><th>bit 0</th></tr>
+<tr><td class="l"><b>A</b> <span class="addr">FFE0H</span> · in</td><td class="na">ADC D7<span class="m">80H</span></td><td class="na">ADC D6<span class="m">40H</span></td><td class="na">ADC D5<span class="m">20H</span></td><td class="na">ADC D4<span class="m">10H</span></td><td class="na">ADC D3<span class="m">08H</span></td><td class="na">ADC D2<span class="m">04H</span></td><td class="na">ADC D1<span class="m">02H</span></td><td class="na">ADC D0<span class="m">01H</span></td></tr>
+<tr><td class="l"><b>B</b> <span class="addr">FFE2H</span> · out</td><td class="mi">LCD D7<span class="m">80H</span></td><td class="mi">LCD D6<span class="m">40H</span></td><td class="mi">LCD D5<span class="m">20H</span></td><td class="mi">LCD D4<span class="m">10H</span></td><td class="mi">LCD D3<span class="m">08H</span></td><td class="mi">LCD D2<span class="m">04H</span></td><td class="mi">LCD D1<span class="m">02H</span></td><td class="mi">LCD D0<span class="m">01H</span></td></tr>
+<tr><td class="l"><b>C</b> <span class="addr">FFE4H</span> · all out<br><span style="font-size:10px">BSR low / high via FFE6H</span></td><td class="sp">spare</td><td class="sp">spare</td><td class="mi">LCD E<span class="m">20H · 0AH/0BH</span></td><td class="mi">LCD RS<span class="m">10H · 08H/09H</span></td><td class="sp">spare</td><td class="na">WR (both ADC)<span class="m">04H · 04H/05H</span></td><td class="na">CS2 gate ADC<span class="m">02H · 02H/03H</span></td><td class="na">CS1 upstream ADC<span class="m">01H · 00H/01H</span></td></tr>
+</table>
+
+<h2>8255 #2 (actuators), odd bank · control FFE7H · mode word 89H · start A = 00H, B = 01H</h2>
+<table>
+<tr><th style="width:150px">Port</th><th>bit 7</th><th>bit 6</th><th>bit 5</th><th>bit 4</th><th>bit 3</th><th>bit 2</th><th>bit 1</th><th>bit 0</th></tr>
+<tr><td class="l"><b>A</b> <span class="addr">FFE1H</span> · out</td><td class="fa">Diversion ph 4<span class="m">80H</span></td><td class="fa">Diversion ph 3<span class="m">40H</span></td><td class="fa">Diversion ph 2<span class="m">20H</span></td><td class="fa">Diversion ph 1<span class="m">10H</span></td><td class="fa">Floodgate ph 4<span class="m">08H</span></td><td class="fa">Floodgate ph 3<span class="m">04H</span></td><td class="fa">Floodgate ph 2<span class="m">02H</span></td><td class="fa">Floodgate ph 1<span class="m">01H</span></td></tr>
+<tr><td class="l"><b>B</b> <span class="addr">FFE3H</span> · out (1 = on)</td><td class="sp">spare</td><td class="sp">spare</td><td class="fa">Gate sensor OK LED<span class="m">20H</span></td><td class="fa">Upstream sensor OK LED<span class="m">10H</span></td><td class="fa">Siren<span class="m">08H</span></td><td class="fa">Red LED<span class="m">04H</span></td><td class="fa">Yellow LED<span class="m">02H</span></td><td class="fa">Green LED<span class="m">01H</span></td></tr>
+<tr><td class="l"><b>C</b> <span class="addr">FFE5H</span> · all in (0 = pressed / ready)</td><td class="sp">spare</td><td class="na">INTR2 gate ADC<span class="m">40H</span></td><td class="na">INTR1 upstream ADC<span class="m">20H</span></td><td class="sy">Override button<span class="m">10H</span></td><td class="fa">Diversion open sw<span class="m">08H</span></td><td class="fa">Diversion closed sw<span class="m">04H</span></td><td class="fa">Floodgate open sw<span class="m">02H</span></td><td class="fa">Floodgate closed sw<span class="m">01H</span></td></tr>
+</table>
+
+<h2>Other chips</h2>
+<table>
+<tr><th>Chip</th><th>Register</th><th>Address</th><th>Use</th><th>Used by</th></tr>
+<tr><td class="l">8253 (timer)</td><td>Counter 0</td><td class="addr">FFF9H</td><td class="l">8251 baud clock, fixed by the trainer: do not reprogram</td><td class="na">Nah (uses it)</td></tr>
+<tr><td class="l"></td><td>Counter 1</td><td class="addr">FFFBH</td><td class="l">1 s tick (OUT1 → 8259)</td><td class="sy">Syakir</td></tr>
+<tr><td class="l"></td><td>Counter 2</td><td class="addr">FFFDH</td><td class="l">not used</td><td class="sp">–</td></tr>
+<tr><td class="l"></td><td>Control</td><td class="addr">FFFFH</td><td class="l">control word (counter 1 only)</td><td class="sy">Syakir</td></tr>
+<tr><td class="l">8259 (interrupt controller)</td><td>Command / Data</td><td class="addr">FFF4H / FFF6H</td><td class="l">ICW2 base 40H (IRn = type 40H+n, vectors 100H–11FH), EOI 20H to FFF4H. Tick IR number: trainer test</td><td class="sy">Syakir</td></tr>
+<tr><td class="l">8251 (serial)</td><td>Data / Cmd-Status</td><td class="addr">FFF0H / FFF2H</td><td class="l">19200 baud 8N1 to laptop; mode 4EH, command 37H; TxRDY = bit 0</td><td class="na">Nah</td></tr>
+<tr><td class="l">8279 (keypad/display)</td><td>Data / Cmd-Status</td><td class="addr">FFE9H / FFEBH</td><td class="l">7-seg ETA countdown + state code; keypad O/C for override</td><td class="mi">Miy</td></tr>
+</table>
+
+<div class="rules"><b>Rules</b>
+<ul>
+<li>8255 #1 Port C: after startup change <b>one bit at a time</b> through FFE6H (BSR). Never OUT a whole byte to FFE4H, or the ADC and LCD lines disturb each other.</li>
+<li>8255 #2 Port B: 1 = on. Port C: 0 = pressed / ADC ready (switches and override to GND with 10 kΩ pull-up).</li>
+<li>Both ADC0804 RD pins and LCD RW are tied to GND.</li>
+<li>Still to check on the trainer: 8255 #2 address order (FFE1/3/5/7H) and the 8259 IR number of the 1 s tick.</li>
+<li>Memory: EPROM F8000H–FFFFFH (32 KB) · SRAM 00000H–03FFFH (16 KB), vector table 00000H–003FFH.</li>
+</ul></div>
+</body></html>
