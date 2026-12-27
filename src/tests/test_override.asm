@@ -1,6 +1,6 @@
 ; Test for CHECK_BUTTON through TIMER_ISR (test only, not part of the main program)
 ; INT 40H plays the part of the timer. An OUT to PORT_SW_C plays the part of the button.
-INCLUDE "defs.inc"
+INCLUDE "..\defs.inc"
 
 ORG 100H
 
@@ -181,10 +181,10 @@ TB_FAIL PROC
     RET
 TB_FAIL ENDP
 
-INCLUDE "check_button.asm"
-INCLUDE "timer_isr.asm"
-INCLUDE "calc_rate_eta.asm"
-INCLUDE "vars.inc"
+INCLUDE "..\check_button.asm"
+INCLUDE "..\timer_isr.asm"
+INCLUDE "..\calc_rate_eta.asm"
+INCLUDE "..\vars.inc"
 
 TB_BTN  DB 0
 TB_N    DB 0

@@ -1,5 +1,5 @@
 ; Test harness for ENTRY_OUTPUTS (not part of main program)
-INCLUDE "defs.inc"
+INCLUDE "..\defs.inc"
 
 ORG 100H
 
@@ -22,9 +22,9 @@ START:
 
     JMP MAIN_LOOP
 
-INCLUDE "main_loop.asm"
-INCLUDE "state_machine.asm"
-INCLUDE "calc_rate_eta.asm"
+INCLUDE "..\main_loop.asm"
+INCLUDE "..\state_machine.asm"
+INCLUDE "..\calc_rate_eta.asm"
 
 ; ---------- stubs ----------
 GATE_MOVE PROC
@@ -53,7 +53,7 @@ SHOW_7SEG ENDP
 
 
 ; ---------- data ----------
-INCLUDE "vars.inc"
+INCLUDE "..\vars.inc"
 MOVE_COUNT  DB 0
 LAST_GATE   DB 0FFH
 LAST_TARGET DB 0FFH

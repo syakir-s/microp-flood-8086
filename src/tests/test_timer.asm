@@ -1,6 +1,6 @@
 ; Test for TIMER_ISR (test only, not part of the main program)
 ; INT 40H plays the part of the timer. Needs PRESCALE EQU 3 and SUBCOUNT DB 0.
-INCLUDE "defs.inc"
+INCLUDE "..\defs.inc"
 
 ORG 100H
 
@@ -164,10 +164,10 @@ TT_FAIL PROC
     RET
 TT_FAIL ENDP
 
-INCLUDE "check_button.asm"
-INCLUDE "timer_isr.asm"
-INCLUDE "calc_rate_eta.asm"
-INCLUDE "vars.inc"
+INCLUDE "..\check_button.asm"
+INCLUDE "..\timer_isr.asm"
+INCLUDE "..\calc_rate_eta.asm"
+INCLUDE "..\vars.inc"
 
 TT_CALLS DB 0
 TT_REGS  DB 0

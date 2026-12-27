@@ -1,6 +1,6 @@
 ; Test for INIT_TIMER_PIC (test only, not part of the main program)
 ; EMU8086 has no 8253 or 8259, so the OUT values must be checked by eye.
-INCLUDE "defs.inc"
+INCLUDE "..\defs.inc"
 
 ORG 100H
 
@@ -146,11 +146,11 @@ TV_FAIL PROC
     RET
 TV_FAIL ENDP
 
-INCLUDE "init_timer_pic.asm"
-INCLUDE "check_button.asm"
-INCLUDE "timer_isr.asm"
-INCLUDE "calc_rate_eta.asm"
-INCLUDE "vars.inc"
+INCLUDE "..\init_timer_pic.asm"
+INCLUDE "..\check_button.asm"
+INCLUDE "..\timer_isr.asm"
+INCLUDE "..\calc_rate_eta.asm"
+INCLUDE "..\vars.inc"
 
 TX_AL  DB 0
 TX_CF  DB 0

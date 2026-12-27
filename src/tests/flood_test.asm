@@ -1,7 +1,7 @@
 ; Full flood test for MAIN_LOOP (test only, not part of the main program)
 ; Runs 57 ticks by itself: one storm, one flash flood, override, both sensor faults.
 ; It plays the part of TIMER_ISR: new U and D, CALC_RATE_ETA, then TICK = 1.
-INCLUDE "defs.inc"
+INCLUDE "..\defs.inc"
 
 ORG 100H
 
@@ -19,9 +19,9 @@ START:
     CALL FT_LOAD
     JMP MAIN_LOOP
 
-INCLUDE "main_loop.asm"
-INCLUDE "state_machine.asm"
-INCLUDE "calc_rate_eta.asm"
+INCLUDE "..\main_loop.asm"
+INCLUDE "..\state_machine.asm"
+INCLUDE "..\calc_rate_eta.asm"
 
 ; ---------- load one row, then do the timer's job ----------
 FT_LOAD PROC
@@ -181,7 +181,7 @@ FT_LINE_1:
 FT_LINE ENDP
 
 ; ---------- data ----------
-INCLUDE "vars.inc"
+INCLUDE "..\vars.inc"
 
 FT_PTR   DW 0
 FT_NO    DB 0

@@ -1,6 +1,6 @@
 ; Test for the keypad part of BLK_OVRIDE (test only, not part of the main program)
 ; The stub READ_KEY plays the part of the keypad: CF = 1 no key, CF = 0 key in AL.
-INCLUDE "defs.inc"
+INCLUDE "..\defs.inc"
 
 ORG 100H
 
@@ -11,8 +11,8 @@ START:
     CALL KT_LOAD
     JMP MAIN_LOOP
 
-INCLUDE "main_loop.asm"
-INCLUDE "state_machine.asm"
+INCLUDE "..\main_loop.asm"
+INCLUDE "..\state_machine.asm"
 
 ; ---------- set up one case, then TICK = 1 ----------
 KT_LOAD PROC
@@ -110,7 +110,7 @@ KT_TEXT PROC                ; print text at DX
     RET
 KT_TEXT ENDP
 
-INCLUDE "vars.inc"
+INCLUDE "..\vars.inc"
 
 KT_PTR   DW 0
 KT_MSG   DW 0
