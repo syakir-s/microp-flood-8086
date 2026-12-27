@@ -52,6 +52,11 @@ FT_DIV:
     RET
 GATE_MOVE ENDP
 
+READ_KEY PROC               ; no key pressed
+    STC
+    RET
+READ_KEY ENDP
+
 SET_OUTPUTS PROC
     RET
 SET_OUTPUTS ENDP

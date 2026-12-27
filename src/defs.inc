@@ -25,11 +25,30 @@ DIVGATE         EQU 1
 TH_WATCH        EQU 70
 T_CLOSE         EQU 10
 T_MARGIN        EQU 5
+PRESCALE        EQU 3
+OCW1            EQU 0FEH
+OCW2            EQU 20H
+ICW1            EQU 13H 
+ICW2            EQU 40H
+ICW4            EQU 01H 
+PORT_PIC_CMD    EQU 0FFF4H 
+PORT_PIC_DATA   EQU 0FFF6H
+PORT_TMR_C1     EQU 0FFFBH
+PORT_TMR_CW     EQU 0FFFFH
+TMR_CW          EQU 74H     ; counter 1, LSB+MSB, mode 2, binary
+COUNT           EQU 20000   ; TODO trainer clock
+TIMER_VEC       EQU 100H    ; TODO type 40H x 4
+PORT_SW_C       EQU 0FFE5H   ; 8255 #2 Port C
+BTN_MASK        EQU 10H      ; PC4, 0 = pressed
+BTN_HOLD        EQU 2        ; readings in a row
+KEY_OPEN        EQU 0AH     ; TODO real code from Miy
+KEY_CLOSE       EQU 0CH     ; TODO real code from Miy
 
 ; ===== Role 3: ADC (Sakinah) =====
 PORT_ADC_A     EQU 0FFE0H
 PORT_ADC_C     EQU 0FFE5H   ; INTR on 8255 #2 Port C
 PORT_ADC_CW    EQU 0FFE6H
+
 
 CS1_LOW        EQU 00H      ; PC0
 CS1_HIGH       EQU 01H

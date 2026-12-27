@@ -1,0 +1,86 @@
+INIT_TIMER_PIC PROC
+    PUSH AX
+    PUSH BX
+    PUSH DX
+    PUSH ES
+
+    CLI 
+
+    MOV AX, TMR_CW
+    MOV DX, PORT_TMR_CW
+
+    OUT DX, AL
+        ; ABOVE IS CONTROL WORD TO PORT 0FFFFH
+
+    MOV AX, COUNT 
+    MOV DX, PORT_TMR_C1
+
+    OUT DX, AL
+        ;LSB BYTE TO PORT FFFBH 
+    MOV AL, AH 
+
+    OUT DX, AL  
+        ;MSB TO PORT FFFBH
+            ; ABOVE IS THE CASE FOR LOAD COUNTER 1 TO PORT FFFBH (LSB THEN MSB)
+
+    MOV AX, ICW1
+    MOV DX, PORT_PIC_CMD
+
+    OUT DX, AL
+        ;ICW1 TO FFF4H  
+
+    MOV AX, ICW2
+    MOV DX, PORT_PIC_DATA
+
+    OUT DX, AL
+        ;ICW2 TO FFF6H
+
+    MOV AX, ICW4 
+    MOV DX, PORT_PIC_DATA
+
+    OUT DX, AL 
+        ; ICW4 TO FFF6H
+
+    MOV AX, OCW1
+    MOV DX, PORT_PIC_DATA
+
+    OUT DX, AL 
+        ; OCW1 MASK TO FFF6H
+
+    MOV AX, 0000H
+    MOV ES, AX 
+
+    MOV BX, TIMER_VEC
+    MOV AX, OFFSET TIMER_ISR
+
+    MOV WORD PTR ES:[BX], AX
+    MOV AX, CS
+
+    MOV WORD PTR ES:[BX + 2], AX
+        ; ABOVE IS THE VECTOR TABLE 
+
+    MOV AL, 1
+    CALL READ_ADC 
+
+    JC OVER_U_PREV
+
+    MOV U_PREV, AL
+
+OVER_U_PREV:
+
+    XOR AL, AL 
+    
+    MOV TICK, AL 
+    MOV SUBCOUNT, AL
+    MOV OVRIDE, AL  
+
+    POP ES
+    POP DX
+    POP BX 
+    POP AX
+
+    RET
+INIT_TIMER_PIC ENDP
+
+    ; VERIFIED 8:41 PM, 25 DEC 2026
+    ; VERIFIED 1:42 PM, 27 DEC 2026

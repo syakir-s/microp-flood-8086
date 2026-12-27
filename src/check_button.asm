@@ -1,0 +1,47 @@
+CHECK_BUTTON PROC 
+    PUSH AX
+    PUSH BX
+    PUSH DX 
+
+    XOR AX, AX
+    MOV DX, PORT_ADC_C 
+
+    IN AL, DX 
+ 
+    TEST AL, BTN_MASK 
+    JNE RST_BTN_CNT
+
+    MOV BL, BTN_CNT
+    CMP BL, BTN_HOLD
+    JE POP_REG
+
+    INC BL 
+    MOV BTN_CNT, BL 
+
+    CMP BL, BTN_HOLD
+    JNE POP_REG
+
+    MOV BL, OVRIDE
+    XOR BL, 1
+    MOV OVRIDE, BL
+
+    JMP POP_REG
+
+RST_BTN_CNT:
+    MOV BTN_CNT, 0
+    
+    JMP POP_REG
+
+POP_REG:
+    POP DX
+    POP BX 
+    POP AX
+
+    RET
+
+CHECK_BUTTON ENDP 
+
+;CHECK_BUTTON VERIFIED 12:19 PM, 27 DEC 2026 
+
+
+

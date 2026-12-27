@@ -1,0 +1,65 @@
+    TIMER_ISR PROC 
+    PUSH AX
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    PUSH SI 
+    PUSH DS
+
+    CALL CHECK_BUTTON 
+    MOV AL, SUBCOUNT 
+    INC AL 
+    MOV SUBCOUNT, AL ; SUBCOUNT = SUBCOUNT + 1
+
+    MOV AL, SUBCOUNT 
+    MOV BL, PRESCALE 
+    CMP AL, BL 
+
+    JNE EOI
+
+    MOV AL, 0
+    MOV SUBCOUNT, AL ; SUBCOUNT = 0 
+
+    CALL SENSOR_CHECK  
+    
+    MOV AL, FAULT_U
+    CMP AL, 0 
+
+    JNE FORK_LOCAL_MODE
+
+    CALL CALC_RATE_ETA
+
+    JMP SET_TICK
+     
+FORK_LOCAL_MODE:  
+    MOV AL, MAX 
+    MOV ETA, AL 
+
+SET_TICK:
+    MOV AL, 1
+    MOV TICK, AL  
+
+EOI:  
+    MOV AL, OCW2
+    MOV DX, PORT_PIC_CMD
+
+    OUT DX, AL 
+        ;ABOVE IS COMMANT TO WRITE OCW2 TO 8259 PORT FFF4H 
+
+    POP DS 
+    POP SI 
+    POP DX 
+    POP CX 
+    POP BX  
+    POP AX 
+
+    IRET 
+
+    TIMER_ISR ENDP  
+
+        ; VERIFIED 7:54 PM, 25 DEC 2026
+        ; VERIFIED 1:42 PM, 27 DEC 2026 
+
+
+
+

@@ -1,11 +1,11 @@
 ; Role 4 (Syakir)
-U           DB ?
+U           DB 0
 U_PREV      DB 0
 R           DW 0
-PEAK        DB ?
+PEAK        DB 0
 D           DB 0
-ETA         DB ?
-ETA_SHOW    DW ?
+ETA         DB MAX
+ETA_SHOW    DW MAX
 MUL_RESULT  DW ?
 T_REACH     DB ?
 STATE       DB 0
@@ -18,6 +18,9 @@ GATE_POS    DB 0
 GATE_JAM    DB 0 
 DIV_POS     DB 0
 REC_CNT     DB 0
+SUBCOUNT    DB 0
+BTN_CNT     DB 0 
+MOTOR_SHADOW DB 0 
 
 ; ===== Role 3 (Sakinah) =====
 HAS_U     DB 0
