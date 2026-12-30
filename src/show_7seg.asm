@@ -1,0 +1,86 @@
+SHOW_7SEG PROC
+    PUSH AX
+    PUSH BX
+    PUSH CX
+    PUSH DX
+    PUSH SI
+    PUSH DI
+
+    MOV CX, 8
+
+    MOV AX, OFFSET SEG_BUF
+    MOV SI, AX
+FILL_SEG_BUF_8:
+    MOV AL, 3AH
+    MOV [SI], AL 
+
+    INC SI
+    LOOP FILL_SEG_BUF_8
+
+    MOV AL, STATE
+    ADD AL, 30H
+    MOV SEG_BUF[0], AL 
+
+    MOV AL, ETA 
+    CMP AL, MAX
+
+    JE FORK_1_SHOW_7SEG
+
+    MOV AX, ETA_SHOW
+    MOV BX, OFFSET SEG_BUF
+
+    ADD BX, 3  
+    MOV DI, BX 
+
+    CALL BIN_TO_DEC
+
+AUTO_INC_7SEG:    
+    MOV AL, WR_DISP_CMD
+    MOV DX, PORT_KD_CMD
+
+    OUT DX, AL 
+    JMP SI_EQ_SEG_BUF
+
+FORK_1_SHOW_7SEG:
+    MOV AL, 3BH
+    MOV SEG_BUF[3], AL 
+    MOV SEG_BUF[4], AL 
+    MOV SEG_BUF[5], AL
+    
+    JMP AUTO_INC_7SEG 
+
+SI_EQ_SEG_BUF:
+    MOV AX, OFFSET SEG_BUF   
+    MOV SI, AX 
+
+    MOV CX, 8
+
+CX_NOT_EQ_0_7SEG: 
+    MOV AL, [SI]
+    SUB AL, 30H
+
+    MOV BL, AL 
+    MOV BH, 0
+
+    MOV AL, SEG_TABLE[BX]
+    MOV DX, PORT_KD_DATA
+    OUT DX, AL
+
+    INC SI
+    DEC CX
+    
+    CMP CX, 0
+    JNE CX_NOT_EQ_0_7SEG
+
+    POP DI
+    POP SI
+    POP DX
+    POP CX
+    POP BX
+    POP AX
+
+    RET 
+SHOW_7SEG ENDP    
+
+
+;SHOW_7SEG VERIFIED 9:21 PM, 27 DEC 2026

@@ -1,0 +1,33 @@
+INIT_8251 PROC
+    
+    PUSH AX
+    PUSH CX 
+    PUSH DX 
+
+    MOV CX, 3     
+
+SAFE_RESET: 
+    MOV AX, 00H
+    MOV DX, PORT_UART_CMD
+
+    OUT DX, AL
+    
+    LOOP  SAFE_RESET
+
+    MOV AX, 40H 
+    OUT DX, AL 
+
+    MOV AX, UART_MODE 
+    OUT DX, AL
+
+    MOV AX, UART_CMD_INIT
+    OUT DX, AL
+
+    POP DX
+    POP CX
+    POP AX
+
+    RET
+INIT_8251 ENDP   
+
+;INIT_8251 VERIFIED 6:01 PM, 27 DEC 2026

@@ -1,0 +1,42 @@
+BIN_TO_DEC PROC
+    PUSH AX
+    PUSH BX 
+    PUSH CX
+    PUSH DX 
+
+    MOV CX, 0 
+    MOV BX, 10 
+
+BIN_TO_DEC_CX_NOT_0:
+    MOV DX, 0
+    DIV BX
+
+    PUSH DX
+    INC CX
+
+    CMP AX, 0 
+    JNE BIN_TO_DEC_CX_NOT_0
+
+CX_NOTEQ_0_BINTODEC:    
+    POP DX 
+    ADD DX, 30H
+
+    MOV [DI], DL
+    INC DI
+    
+    DEC CX
+
+    CMP CX, 0
+    JNE CX_NOTEQ_0_BINTODEC
+    
+    POP DX
+    POP CX
+    POP BX
+    POP AX 
+
+    RET     
+BIN_TO_DEC ENDP
+
+
+
+;BIN_TO_DEC VERIFIED 8:47 PM, 27 DEC 2026

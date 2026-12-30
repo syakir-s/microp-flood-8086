@@ -1,0 +1,28 @@
+READ_KEY PROC
+    PUSH DX    
+
+    MOV DX, PORT_KD_CMD
+    IN AL, DX 
+ 
+    AND AL, 0FH
+    
+    CMP AL, 0 
+
+    JE SET_CF_READ_KEY
+    
+    MOV AL, RD_KEY_CMD
+    OUT DX, AL
+    
+    MOV DX, PORT_KD_DATA
+    IN AL, DX  
+    JMP JMP_POP_RD_KEY
+
+SET_CF_READ_KEY:
+    STC
+
+JMP_POP_RD_KEY:
+    POP DX
+    RET
+READ_KEY ENDP
+
+;READ_KEY VERIFIED 8:24 PM, 27 DEC 2026

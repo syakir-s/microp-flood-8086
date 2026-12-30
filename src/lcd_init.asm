@@ -1,0 +1,41 @@
+LCD_INIT PROC
+    PUSH AX
+    PUSH CX 
+    PUSH DX
+    
+    MOV CX, DLY_15MS
+
+LCD_DLY_LOOP: 
+    NOP 
+
+    LOOP LCD_DLY_LOOP 
+
+    MOV CX, 3 
+
+LCD_3TIMES: 
+    MOV AL, 38H 
+    CALL LCD_CMD 
+    
+    LOOP LCD_3TIMES  
+        ; INIT
+
+    MOV AL, 0CH
+    CALL LCD_CMD 
+        ;DISPLAY ON, CURSOR OFF 
+
+    MOV AL, 01H 
+    CALL LCD_CMD
+        ;CLEAR
+
+    MOV AL, 06H 
+    CALL LCD_CMD
+        ;MOVE RIGHT
+
+    POP DX 
+    POP CX
+    POP AX
+
+    RET    
+LCD_INIT ENDP
+
+; VERIFIED 7:32 PM 27 DEC 2026

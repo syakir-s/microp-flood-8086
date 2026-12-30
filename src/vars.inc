@@ -51,7 +51,23 @@ NM_9      DB "OVERRIDE", 0
 STATE_TAB DW OFFSET NM_0, OFFSET NM_1, OFFSET NM_2, OFFSET NM_3, OFFSET NM_4
           DW OFFSET NM_5, OFFSET NM_6, OFFSET NM_7, OFFSET NM_8, OFFSET NM_9
 
+LED_TABLE   DB 01H, 02H, 02H, 04H, 04H, 04H, 02H, 02H, 04H, 02H  ; states 0-9
+BEEP        DB 0
+LED_SHADOW  DB 0      
+
+SEG_BUF   DB 8 DUP(3AH)
+SEG_TABLE DB 3FH, 06H, 5BH, 4FH, 66H, 6DH, 7DH, 07H, 7FH, 6FH, 00H, 40H  ; 0-9, blank, dash
+
 
 
 
           
+; ===== Role 2: gates (Faris) =====
+FLOOD_PHASE DB 0
+DIV_PHASE   DB 0
+PHASE_TABLE DB 01H, 02H, 04H, 08H
+; ===== Role 5: LCD (Miy) =====
+LAST_STATE DB 0FFH      ; 0FFH forces the first LCD update
+LAST_U     DB 0
+LAST_ETA   DW 0
+LINE_BUF   DB 16 DUP(20H)

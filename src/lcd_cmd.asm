@@ -1,0 +1,62 @@
+LCD_CMD PROC
+    PUSH AX
+    PUSH BX 
+    PUSH CX
+    PUSH DX
+    
+    MOV BL, AL
+
+    MOV AL, LCD_RS_LOW
+    MOV DX, PORT_ADC_CW
+
+    OUT DX, AL 
+        ;1ST
+
+    MOV AL, BL
+
+    MOV DX, PORT_LCD_DATA 
+    
+    OUT DX, AL  
+        ; 2ND
+
+    MOV AL, LCD_E_HIGH 
+    MOV DX, PORT_LCD_CTRL
+
+    OUT DX, AL 
+        ; 3RD 
+    
+    MOV CX, 3
+
+SHORT_LCD_CMD_DELAY:
+    NOP
+    
+    LOOP SHORT_LCD_CMD_DELAY    
+
+    MOV AL, LCD_E_LOW  
+    MOV DX, PORT_LCD_CTRL
+    OUT DX, AL 
+
+    MOV CX, DLY_50US
+
+DELAY_50_MICRO:
+    NOP
+    
+    LOOP DELAY_50_MICRO
+
+    MOV CX, DLY_5MS
+
+DELAY_5_MS:
+    NOP 
+
+    LOOP DELAY_5_MS
+
+    POP DX
+    POP CX
+    POP BX 
+    POP AX
+
+    RET
+LCD_CMD ENDP
+
+
+; VERIFIED 7:32 PM 27 DEC 2026
